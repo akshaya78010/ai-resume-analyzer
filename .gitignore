@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+Backend/node_modules/
+Frontend/node_modules/
+
+# Environment variables
+.env
+Backend/.env
+Frontend/.env
+*.env.local
+
+# Multer File Uploads (Backend)
+Backend/uploads/*
+!Backend/uploads/.gitkeep
+uploads/
+
+# Build Outputs (Frontend)
+dist/
+dist-ssr/
+Frontend/dist/
+Frontend/dist-ssr/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+logs/
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editor & IDE Settings
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
