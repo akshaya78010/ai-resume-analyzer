@@ -1,0 +1,365 @@
+
+/* ================================
+   Main Analyzer Layout
+================================ */
+
+.Analyzer {
+  width: 100%;
+  max-width: 1500px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 40px);
+
+  display: grid;
+  grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.5fr);
+  gap: clamp(18px, 3vw, 35px);
+
+  box-sizing: border-box;
+}
+
+
+/* ================================
+   Input & Output Cards
+================================ */
+
+.InputRegion,
+.OutputRegion {
+  width: 100%;
+  box-sizing: border-box;
+
+  background: #ffffff;
+  border-radius: 18px;
+  padding: clamp(18px, 2.5vw, 30px);
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+
+/* ================================
+   Input Section
+================================ */
+
+.InputRegion {
+  height: fit-content;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  position: sticky;
+  top: 20px;
+}
+
+.InputRegion label,
+.OutputRegion label {
+  font-size: clamp(14px, 1.2vw, 17px);
+  font-weight: 600;
+  color: #222;
+}
+
+
+/* ================================
+   Job Description
+================================ */
+
+.InputRegion textarea {
+  width: 100%;
+  min-height: 300px;
+  max-height: 550px;
+
+  padding: 14px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #dcdcdc;
+  border-radius: 12px;
+
+  resize: vertical;
+
+  font-family: inherit;
+  font-size: clamp(14px, 1.1vw, 16px);
+  line-height: 1.5;
+
+  outline: none;
+
+  transition: border-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.InputRegion textarea:focus {
+  border-color: #6c63ff;
+
+  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.12);
+}
+
+.InputRegion textarea::placeholder {
+  color: #999;
+}
+
+
+/* ================================
+   File Upload
+================================ */
+
+.InputRegion input[type="file"] {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 12px;
+
+  border: 1px dashed #bdbdbd;
+  border-radius: 12px;
+
+  background: #fafafa;
+
+  font-size: clamp(13px, 1vw, 15px);
+
+  cursor: pointer;
+}
+
+
+/* ================================
+   Analyze Button
+================================ */
+
+.InputRegion button {
+  width: 100%;
+
+  padding: 13px 20px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: #6c63ff;
+  color: white;
+
+  font-size: clamp(14px, 1.1vw, 16px);
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: transform 0.2s ease,
+              background 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.InputRegion button:hover {
+  background: #574fd6;
+
+  transform: translateY(-1px);
+
+  box-shadow: 0 6px 18px rgba(108, 99, 255, 0.25);
+}
+
+.InputRegion button:active {
+  transform: translateY(0);
+}
+
+
+/* ================================
+   Output Section
+================================ */
+
+.OutputRegion {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* ================================
+   AI Output
+================================ */
+
+.OutputRegion pre {
+  width: 100%;
+  max-width: 100%;
+
+  box-sizing: border-box;
+
+  margin-top: 15px;
+  margin-bottom: 0;
+
+  padding: clamp(15px, 2vw, 25px);
+
+  background: #f8f8fb;
+
+  border-radius: 12px;
+
+  border: 1px solid #eeeeee;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+
+  overflow-x: auto;
+
+  font-family: Arial, sans-serif;
+  font-size: clamp(13px, 1vw, 15px);
+  line-height: 1.7;
+
+  color: #222;
+
+  min-height: 500px;
+}
+
+
+/* ================================
+   Large Screens
+================================ */
+
+@media (min-width: 1400px) {
+  .Analyzer {
+    max-width: 1600px;
+    grid-template-columns: 420px minmax(0, 1fr);
+  }
+
+  .InputRegion {
+    top: 30px;
+  }
+}
+
+
+/* ================================
+   Laptop / Medium Screens
+================================ */
+
+@media (max-width: 1100px) {
+  .Analyzer {
+    grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.2fr);
+  }
+
+  .InputRegion textarea {
+    min-height: 250px;
+  }
+
+  .OutputRegion pre {
+    min-height: 450px;
+  }
+}
+
+
+/* ================================
+   Tablet
+================================ */
+
+@media (max-width: 850px) {
+  .Analyzer {
+    grid-template-columns: 1fr;
+
+    padding: 20px;
+  }
+
+  .InputRegion {
+    position: static;
+  }
+
+  .InputRegion textarea {
+    min-height: 220px;
+  }
+
+  .OutputRegion pre {
+    min-height: 400px;
+  }
+}
+
+
+/* ================================
+   Large Mobile
+================================ */
+
+@media (max-width: 600px) {
+  .Analyzer {
+    padding: 14px;
+
+    gap: 16px;
+  }
+
+  .InputRegion,
+  .OutputRegion {
+    padding: 18px;
+
+    border-radius: 14px;
+  }
+
+  .InputRegion textarea {
+    min-height: 200px;
+  }
+
+  .OutputRegion pre {
+    min-height: 350px;
+
+    padding: 14px;
+
+    line-height: 1.6;
+  }
+}
+
+
+/* ================================
+   Small Mobile
+================================ */
+
+@media (max-width: 400px) {
+  .Analyzer {
+    padding: 10px;
+
+    gap: 12px;
+  }
+
+  .InputRegion,
+  .OutputRegion {
+    padding: 14px;
+
+    border-radius: 12px;
+  }
+
+  .InputRegion textarea {
+    min-height: 180px;
+  }
+
+  .InputRegion input[type="file"] {
+    padding: 9px;
+
+    font-size: 12px;
+  }
+
+  .InputRegion button {
+    padding: 11px 15px;
+  }
+
+  .OutputRegion pre {
+    min-height: 300px;
+
+    padding: 12px;
+
+    font-size: 12px;
+  }
+}
+
+
+/* ================================
+   Very Small Devices
+================================ */
+
+@media (max-width: 320px) {
+  .Analyzer {
+    padding: 8px;
+  }
+
+  .InputRegion,
+  .OutputRegion {
+    padding: 11px;
+  }
+
+  .InputRegion textarea {
+    min-height: 160px;
+  }
+
+  .OutputRegion pre {
+    min-height: 250px;
+    font-size: 11px;
+  }
+}
+

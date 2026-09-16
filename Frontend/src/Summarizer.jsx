@@ -1,5 +1,6 @@
 import api from "./Api.jsx";
 import { useState } from "react";
+import "./Summarizer.css";
 
 const Summarizer = () => {
   const [text, setText] = useState("");
@@ -17,7 +18,6 @@ const Summarizer = () => {
 
     setLoading(true);
     try {
-
       const formData = new FormData();
 
       formData.append("jobDescription", text);
@@ -40,27 +40,34 @@ const Summarizer = () => {
 
   return (
     <>
-      <label>Job Description:</label>
-      <textarea
-        value={text}
-        placeholder="Enter the job description"
-        onChange={(e) => setText(e.target.value)}
-      ></textarea>
+      <div className="Analyzer">
+        <div className="InputRegion">
+          <label>Job Description:</label>
+          <textarea
+            value={text}
+            placeholder="Enter the job description"
+            onChange={(e) => setText(e.target.value)}
+          ></textarea>
 
-      <br></br>
+          <br></br>
 
-      <label>Upload Resume:</label>
-      <input
-        type="file"
-        accept=".pdf,.doc,.docx"
-        onChange={(e) => setFile(e.target.files[0])}
-      />
+          <label>Upload Resume:</label>
+          <input
+            type="file"
+            accept=".pdf,.doc,.docx"
+            onChange={(e) => setFile(e.target.files[0])}
+          />
 
-      <br></br>
+          <br></br>
 
-      <button onClick={handleSubmit}>Analyze</button>
-      <label>Analysis:</label>
-      <pre>{output}</pre>
+          <button onClick={handleSubmit}>Analyze</button>
+        </div>
+
+        <div className="OutputRegion">
+          <label>Analysis:</label>
+          <pre>{output}</pre>
+        </div>
+      </div>
     </>
   );
 };
